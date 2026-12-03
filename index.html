@@ -28,6 +28,23 @@
       animation: fadeIn 1.2s ease-out;
     }
 
+    .flower-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    pre#flower {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 15px;
+      line-height: 1.2;
+      color: #5c7a58;
+      margin: 0;
+      font-weight: bold;
+    }
+
     h1 {
       font-size: 24px;
       font-weight: 600;
@@ -76,6 +93,10 @@
 <body>
 
   <div class="card">
+    <div class="flower-box" onclick="replayFlower()" title="Нажми, чтобы вырастить заново">
+      <pre id="flower"></pre>
+    </div>
+
     <h1>Привет</h1>
     <p>Если ты открыла эту страницу, значит подарок дошёл до тебя.</p>
     <p>Здесь будет твой основной текст — просто замени эти строки внутри тегов &lt;p&gt;.</p>
@@ -83,6 +104,122 @@
     <!-- Замени ТВОЙ_НИК на свой логин в Telegram без @ -->
     <a href="https://t.me" class="btn">Написать мне</a>
   </div>
+
+  <script>
+    const frames = [
+      // Кадр 1: Горшок и земля
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "   _____   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 2: Маленький росток
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     |     ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 3: Стебель с листиками
+      [
+        "           ",
+        "           ",
+        "     |     ",
+        "    \\|/    ",
+        "     |     ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 4: Бутон
+      [
+        "           ",
+        "    ( )    ",
+        "     |     ",
+        "    \\|/    ",
+        "     |     ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 5: Распустившийся цветок
+      [
+        "   _(_)_   ",
+        "  (_)@(_)  ",
+        "    /|\\    ",
+        "   / | \\   ",
+        "     |     ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 6: Лёгкое покачивание вправо
+      [
+        "    _(_)_  ",
+        "   (_)@(_) ",
+        "     /|\\   ",
+        "    / | \\  ",
+        "      |    ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n"),
+
+      // Кадр 7: Лёгкое покачивание влево
+      [
+        "  _(_)_    ",
+        " (_)@(_)   ",
+        "   /|\\     ",
+        "  / | \\    ",
+        "    |      ",
+        "   __|__   ",
+        "  /     \\  ",
+        " |_______| "
+      ].join("\n")
+    ];
+
+    const flowerEl = document.getElementById("flower");
+    let timer = null;
+
+    function playAnimation() {
+      let step = 0;
+      clearInterval(timer);
+      flowerEl.textContent = frames[0];
+
+      timer = setInterval(() => {
+        step++;
+        if (step < 5) {
+          // Этап роста (кадры 0 -> 4)
+          flowerEl.textContent = frames[step];
+        } else {
+          // Бесконечное плавное покачивание бутона (кадры 4, 5, 4, 6)
+          const swayCycle =;
+          const index = swayCycle[(step - 5) % swayCycle.length];
+          flowerEl.textContent = frames[index];
+        }
+      }, 650);
+    }
+
+    function replayFlower() {
+      playAnimation();
+    }
+
+    playAnimation();
+  </script>
 
 </body>
 </html>
